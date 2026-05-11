@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #ccff00;
+  --color-primary-dark: #aacc00;
+}
+
+:root {
+  --primary: #ccff00;
+  --primary-dark: #aacc00;
+  --bg-dark: #000000;
+  --section-bg-dark: #09090b;
+  --gradient-to-dark: #000000;
+  --bg-card-dark: rgba(255, 255, 255, 0.05);
+  --text-dark: #ffffff;
+  --text-muted-dark: #a1a1aa;
+  
+  --bg-light: #ffffff;
+  --section-bg-light: #f4f4f5;
+  --gradient-to-light: #ffffff;
+  --bg-card-light: #ffffff;
+  --text-light: #09090b;
+  --text-muted-light: #71717a;
+
+  --transition-speed: 0.6s;
+}
+
+/* Base Styles */
+body {
+  @apply transition-all duration-500 overflow-x-hidden;
+}
+
+body.dark-mode {
+  background-color: var(--bg-dark);
+  color: var(--text-dark);
+  --dynamic-section: var(--section-bg-dark);
+  --dynamic-gradient: var(--gradient-to-dark);
+}
+
+body.light-mode {
+  background-color: var(--bg-light);
+  color: var(--text-light);
+  --dynamic-section: var(--section-bg-light);
+  --dynamic-gradient: var(--gradient-to-light);
+}
+
+/* Glassmorphism */
+.glass {
+  @apply backdrop-blur-md border border-white/10;
+}
+
+.light-mode .glass {
+  @apply bg-white/70 border-black/10 shadow-[0_4px_30px_rgba(0,0,0,0.05)];
+}
+
+/* Language Specific Fonts */
+[lang="ar"] { font-family: 'Tajawal', sans-serif; }
+[lang="en"] { font-family: 'Outfit', sans-serif; }
+
+/* Custom Utilities */
+.accent-text { color: var(--primary); }
+.accent-bg { background-color: var(--primary); }
+
+.glow:hover {
+  box-shadow: 0 0 30px rgba(204, 255, 0, 0.5);
+}
+
+/* Animations */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { 
+  background: #333; 
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--primary); }
